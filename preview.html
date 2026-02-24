@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataMetrics Dashboard - Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Inter, system-ui, sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-blue-600">DataMetrics</h1>
+                    <div class="ml-10 flex space-x-8">
+                        <a href="#" class="text-gray-900 border-b-2 border-blue-600 px-3 py-2">Dashboard</a>
+                        <a href="#" class="text-gray-600 hover:text-gray-900 px-3 py-2">Analytics</a>
+                        <a href="#" class="text-gray-600 hover:text-gray-900 px-3 py-2">Reports</a>
+                        <a href="#" class="text-gray-600 hover:text-gray-900 px-3 py-2">Settings</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-700 font-medium">Admin User</span>
+                    <span class="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded">ENTERPRISE</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+            <select class="border border-gray-300 rounded-md px-4 py-2">
+                <option>Last 30 days</option>
+            </select>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-sm font-medium text-gray-600">Total Revenue</div>
+                <div class="mt-2 text-3xl font-bold text-gray-900">$234,567</div>
+                <div class="mt-2 text-sm text-green-600">+12.5% from last period</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-sm font-medium text-gray-600">Monthly Recurring Revenue</div>
+                <div class="mt-2 text-3xl font-bold text-gray-900">$89,432</div>
+                <div class="mt-2 text-sm text-green-600">+8.2% from last period</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-sm font-medium text-gray-600">Total Users</div>
+                <div class="mt-2 text-3xl font-bold text-gray-900">12,847</div>
+                <div class="mt-2 text-sm text-green-600">+15.3% from last period</div>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="text-sm font-medium text-gray-600">Conversion Rate</div>
+                <div class="mt-2 text-3xl font-bold text-gray-900">4.52%</div>
+                <div class="mt-2 text-sm text-red-600">-2.1% from last period</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Revenue Trend</h2>
+                <canvas id="revenueChart" height="250"></canvas>
+            </div>
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">User Growth</h2>
+                <canvas id="usersChart" height="250"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-lg shadow">
+            <div class="p-6 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">Recent Activity</h2>
+            </div>
+            <div class="p-6">
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <div class="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-900">New dashboard created</p>
+                            <p class="text-xs text-gray-500">2 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-900">Report exported to PDF</p>
+                            <p class="text-xs text-gray-500">5 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-2 h-2 bg-purple-500 rounded-full mr-3"></div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-900">New user signed up</p>
+                            <p class="text-xs text-gray-500">1 day ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan 1', 'Jan 5', 'Jan 10', 'Jan 15', 'Jan 20', 'Jan 25', 'Jan 30'],
+                datasets: [{
+                    label: 'Revenue',
+                    data: [5200, 6800, 7200, 8500, 9100, 8900, 10200],
+                    borderColor: 'rgb(59, 130, 246)',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // Users Chart
+        const usersCtx = document.getElementById('usersChart').getContext('2d');
+        new Chart(usersCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan 1', 'Jan 5', 'Jan 10', 'Jan 15', 'Jan 20', 'Jan 25', 'Jan 30'],
+                datasets: [{
+                    label: 'New Users',
+                    data: [45, 62, 58, 73, 81, 76, 89],
+                    backgroundColor: 'rgba(34, 197, 94, 0.8)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
+</body>
+</html>
